@@ -11,7 +11,8 @@ import json
 from datetime import datetime
 
 # Initialize Flask app
-app = Flask(__name__, static_folder='frontend-react/build', static_url_path='/')
+static_folder = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'frontend-react', 'build')
+app = Flask(__name__, static_folder=static_folder, static_url_path='/')
 CORS(app, origins=['*'])
 
 # Mock data for demonstration
@@ -174,3 +175,6 @@ def serve_react_routes(path):
 if __name__ == '__main__':
     port = int(os.environ.get('PORT', 8000))
     app.run(host='0.0.0.0', port=port, debug=False)
+
+# For production WSGI deployment
+application = app
