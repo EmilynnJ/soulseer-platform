@@ -1,0 +1,62 @@
+from pydantic import BaseModel
+from typing import Optional, Dict, Any
+from datetime import datetime
+from ..models.session import SessionType, SessionStatus
+
+class SessionCreate(BaseModel):
+    reader_id: int
+    session_type: SessionType
+    scheduled_at: Optional[datetime] = None
+
+class SessionResponse(BaseModel):
+    id: int
+    session_id: str
+    client_id: int
+    reader_id: int
+    session_type: SessionType
+    status: SessionStatus
+    scheduled_at: Optional[datetime] = None
+    started_at: Optional[datetime] = None
+    ended_at: Optional[datetime] = None
+    duration_minutes: int
+    rate_per_minute: float
+    total_cost: float
+    summary: Optional[str] = None
+    created_at: datetime
+    
+    class Config:
+        from_attributes = True
+
+class SessionMessageResponse(BaseModel):
+    id: int
+    session_id: int
+    sender_id: int
+    message_type: str
+    content: str
+    file_url: Optional[str] = None
+    created_at: datetime
+    
+    class Config:
+        from_attributes = True
+
+class WebRTCOffer(BaseModel):
+    offer: Dict[str, Any]
+
+class WebRTCAnswer(BaseModel):
+    answer: Dict[str, Any]
+
+class ICECandidate(BaseModel):
+    candidate: str
+    sdpMLineIndex: int
+    sdpMid: str
+
+class SessionStartRequest(BaseModel):
+    session_id: str
+
+class SessionEndRequest(BaseModel):
+    session_id: str
+    summary: Optional[str] = None
+
+class MessageSendRequest(BaseModel):
+    content: str
+    message_type: str = "text"

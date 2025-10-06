@@ -1,0 +1,94 @@
+from pydantic import BaseModel
+from typing import Optional, List, Dict, Any
+from datetime import datetime
+
+class ReaderProfileBase(BaseModel):
+    title: Optional[str] = None
+    specialties: Optional[List[str]] = None
+    years_experience: Optional[int] = None
+    certifications: Optional[List[str]] = None
+    chat_rate: Optional[float] = None
+    voice_rate: Optional[float] = None
+    video_rate: Optional[float] = None
+    description: Optional[str] = None
+    approach: Optional[str] = None
+    tools_used: Optional[List[str]] = None
+    availability_schedule: Optional[Dict[str, Any]] = None
+    auto_accept_sessions: bool = False
+    max_session_duration: int = 120
+    break_duration: int = 5
+
+class ReaderProfileCreate(ReaderProfileBase):
+    user_id: int
+
+class ReaderProfileUpdate(BaseModel):
+    title: Optional[str] = None
+    specialties: Optional[List[str]] = None
+    years_experience: Optional[int] = None
+    certifications: Optional[List[str]] = None
+    chat_rate: Optional[float] = None
+    voice_rate: Optional[float] = None
+    video_rate: Optional[float] = None
+    description: Optional[str] = None
+    approach: Optional[str] = None
+    tools_used: Optional[List[str]] = None
+    availability_schedule: Optional[Dict[str, Any]] = None
+    is_available: Optional[bool] = None
+    auto_accept_sessions: Optional[bool] = None
+    max_session_duration: Optional[int] = None
+    break_duration: Optional[int] = None
+
+class ReaderProfileResponse(BaseModel):
+    id: int
+    user_id: int
+    title: Optional[str] = None
+    specialties: Optional[List[str]] = None
+    years_experience: Optional[int] = None
+    certifications: Optional[List[str]] = None
+    chat_rate: Optional[float] = None
+    voice_rate: Optional[float] = None
+    video_rate: Optional[float] = None
+    is_online: bool
+    is_available: bool
+    description: Optional[str] = None
+    approach: Optional[str] = None
+    tools_used: Optional[List[str]] = None
+    total_readings: int
+    total_minutes: int
+    average_rating: float
+    total_reviews: int
+    total_earnings: float
+    pending_payout: float
+    is_verified: bool
+    is_approved: bool
+    created_at: datetime
+    last_online: Optional[datetime] = None
+    
+    class Config:
+        from_attributes = True
+
+class ReaderSearchResponse(BaseModel):
+    id: int
+    user_id: int
+    name: str
+    title: Optional[str] = None
+    avatar_url: Optional[str] = None
+    specialties: List[str] = []
+    description: Optional[str] = None
+    years_experience: Optional[int] = None
+    chat_rate: Optional[float] = None
+    voice_rate: Optional[float] = None
+    video_rate: Optional[float] = None
+    is_online: bool
+    is_available: bool
+    average_rating: float
+    total_reviews: int
+    total_readings: int
+
+class ReaderEarnings(BaseModel):
+    total_earnings: float
+    pending_payout: float
+    total_readings: int
+    total_minutes: int
+    average_rating: float
+    total_reviews: int

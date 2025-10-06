@@ -1,0 +1,91 @@
+.
+├── +layout.svelte
+├── +page.svelte
+├── COMPLETE_PROJECT_SUMMARY.md
+├── Dockerfile
+├── Dockerfile(0)
+├── FeaturedReaders.svelte
+├── Footer.svelte
+├── Hero.svelte
+├── LiveStreams.svelte
+├── Navigation.svelte
+├── PROJECT_STRUCTURE.txt
+├── README.md
+├── Services.svelte
+├── Testimonials.svelte
+├── app.css
+├── app.html
+├── backend
+│   ├── alembic.ini
+│   ├── app
+│   │   ├── __init__.py
+│   │   ├── api
+│   │   │   └── v1
+│   │   │       ├── api.py
+│   │   │       └── endpoints
+│   │   │           ├── auth.py(0)
+│   │   │           ├── payments.py
+│   │   │           ├── readers.py
+│   │   │           ├── sessions.py
+│   │   │           └── users.py
+│   │   ├── core
+│   │   │   ├── auth.py
+│   │   │   ├── config.py
+│   │   │   ├── database.py
+│   │   │   └── websocket_manager.py
+│   │   ├── models
+│   │   │   ├── __init__.py
+│   │   │   ├── product.py
+│   │   │   ├── reader.py
+│   │   │   ├── review.py
+│   │   │   ├── session.py
+│   │   │   ├── stream.py
+│   │   │   ├── transaction.py
+│   │   │   └── user.py
+│   │   └── schemas
+│   │       ├── __init__.py(1)
+│   │       ├── auth.py(1)
+│   │       ├── payment.py
+│   │       ├── reader.py(0)
+│   │       ├── session.py(0)
+│   │       └── user.py(0)
+│   ├── main.py
+│   └── requirements.txt
+├── docker-compose.yml
+├── frontend-react
+│   ├── package.json(0)
+│   ├── public
+│   │   └── index.html
+│   ├── src
+│   │   ├── App.js
+│   │   ├── components
+│   │   │   ├── Footer.js
+│   │   │   └── Navigation.js
+│   │   ├── contexts
+│   │   │   ├── AuthContext.js
+│   │   │   └── WebSocketContext.js
+│   │   ├── index.css
+│   │   ├── index.js
+│   │   └── pages
+│   │       ├── AdminDashboardPage.js
+│   │       ├── CommunityPage.js
+│   │       ├── DashboardPage.js
+│   │       ├── HelpCenterPage.js
+│   │       ├── HomePage.js
+│   │       ├── LiveStreamsPage.js
+│   │       ├── MessagesPage.js
+│   │       ├── PoliciesPage.js
+│   │       ├── ProfilePage.js
+│   │       ├── ReadersPage.js
+│   │       ├── SessionPage.js
+│   │       └── ShopPage.js
+│   └── tailwind.config.js(0)
+├── package.json
+├── pasted_content.txt
+├── postcss.config.js
+├── svelte.config.js
+├── tailwind.config.js
+├── tsconfig.json
+└── vite.config.ts
+
+14 directories, 74 files

@@ -1,0 +1,61 @@
+@import 'tailwindcss/base';
+@import 'tailwindcss/components';
+@import 'tailwindcss/utilities';
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  
+  body {
+    @apply bg-mystical-dark text-white font-playfair;
+    background-image: 
+      radial-gradient(circle at 20% 80%, rgba(255, 105, 180, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 80% 20%, rgba(255, 215, 0, 0.1) 0%, transparent 50%),
+      radial-gradient(circle at 40% 40%, rgba(138, 43, 226, 0.1) 0%, transparent 50%);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-alex-brush text-mystical-pink;
+  }
+
+  .cosmic-bg {
+    background: 
+      radial-gradient(circle at 25% 25%, rgba(255, 105, 180, 0.2) 0%, transparent 50%),
+      radial-gradient(circle at 75% 75%, rgba(255, 215, 0, 0.2) 0%, transparent 50%),
+      linear-gradient(135deg, rgba(26, 11, 46, 0.8) 0%, rgba(10, 10, 10, 0.9) 100%);
+  }
+
+  .glass-effect {
+    @apply backdrop-blur-md bg-white/10 border border-white/20;
+  }
+
+  .mystical-glow {
+    box-shadow: 0 0 20px rgba(255, 105, 180, 0.3);
+  }
+
+  .text-gradient {
+    background: linear-gradient(135deg, #ff69b4, #ffd700);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-gradient-to-r from-mystical-pink to-purple-600 hover:from-pink-600 hover:to-purple-700 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 transform hover:scale-105 mystical-glow;
+  }
+
+  .btn-secondary {
+    @apply glass-effect hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 border border-mystical-pink/50 hover:border-mystical-pink;
+  }
+
+  .card {
+    @apply glass-effect rounded-xl p-6 mystical-glow;
+  }
+
+  .input-field {
+    @apply glass-effect rounded-lg px-4 py-3 text-white placeholder-gray-300 border border-mystical-pink/30 focus:border-mystical-pink focus:outline-none focus:ring-2 focus:ring-mystical-pink/20;
+  }
+}

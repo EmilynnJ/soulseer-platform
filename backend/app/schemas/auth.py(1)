@@ -1,0 +1,35 @@
+from pydantic import BaseModel, EmailStr
+from typing import Optional, Dict, Any
+from ..models.user import UserRole
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str
+
+class TokenData(BaseModel):
+    email: Optional[str] = None
+
+class UserCreate(BaseModel):
+    email: EmailStr
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    role: UserRole = UserRole.CLIENT
+
+class UserResponse(BaseModel):
+    id: int
+    email: str
+    username: Optional[str] = None
+    first_name: Optional[str] = None
+    last_name: Optional[str] = None
+    avatar_url: Optional[str] = None
+    role: UserRole
+    balance: float = 0.0
+    email_verified: bool = False
+    created_at: str
+    
+    class Config:
+        from_attributes = True
+
+class ClerkWebhook(BaseModel):
+    type: str
+    data: Dict[str, Any]
